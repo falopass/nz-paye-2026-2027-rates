@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://falopass.github.io/nz-paye-2026-2027-rates/sitemap.xml
