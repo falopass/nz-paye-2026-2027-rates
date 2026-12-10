@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New Zealand PAYE &amp; Tax Rates 2026–2027 (Open JSON Dataset)</title>
+  <meta name="description" content="Open machine-readable JSON dataset and TypeScript reference for New Zealand 2026-2027 PAYE brackets, 1.75% ACC earners' levy, 3.5% KiwiSaver, ESCT, IETC, Student Loan, and $23.95 minimum wage." />
+  <link rel="canonical" href="https://falopass.github.io/nz-paye-2026-2027-rates/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "New Zealand PAYE, ACC, KiwiSaver & Statutory Payroll Rates (2026-2027)",
+    "description": "Structured JSON dataset of New Zealand statutory personal income tax brackets, ACC earners' levy, KiwiSaver rates, ESCT bands, Student Loan thresholds, IETC phase-out, and minimum wage for 2026-2027 and 2025-2026.",
+    "url": "https://falopass.github.io/nz-paye-2026-2027-rates/",
+    "license": "https://opensource.org/licenses/MIT",
+    "temporalCoverage": "2025-04-01/2027-03-31",
+    "spatialCoverage": "New Zealand",
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://falopass.github.io/nz-paye-2026-2027-rates/data/rates-2026-2027.json"
+      }
+    ],
+    "isBasedOn": [
+      "https://www.ird.govt.nz/",
+      "https://www.employment.govt.nz/",
+      "https://payecalc.co.nz/methodology/"
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#f7f8fa; --card:#ffffff; --ink:#13202c; --muted:#4b5b6b; --border:#dce3ea; --accent:#0f766e; --soft:#e6f4f1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    main { max-width:900px; margin:0 auto; padding:28px 18px 56px; }
+    header { margin-bottom:24px; }
+    .badge { display:inline-block; background:var(--soft); color:var(--accent); font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; letter-spacing:.03em; }
+    h1 { margin:10px 0 8px; font-size:clamp(1.6rem,3.5vw,2.2rem); line-height:1.2; }
+    .lead { margin:0; color:var(--muted); max-width:72ch; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .btn { display:inline-block; padding:9px 14px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14px; border:1px solid var(--border); background:var(--card); color:var(--ink); }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:18px; }
+    h2 { margin:0 0 12px; font-size:1.15rem; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+    th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+    tr:last-child td { border-bottom:none; }
+    .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:14px; }
+    label { display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:4px; }
+    input, select { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:14px; background:#fff; color:var(--ink); }
+    .out-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; }
+    .stat { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px 12px; }
+    .stat strong { display:block; font-size:1.15rem; color:var(--accent); }
+    .stat span { font-size:12px; color:var(--muted); }
+    code { background:var(--bg); padding:2px 6px; border-radius:5px; font-size:13px; }
+    footer { font-size:13px; color:var(--muted); margin-top:24px; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">Open Data · MIT License · Verified 2026-12-10</span>
+      <h1>New Zealand PAYE &amp; Statutory Payroll Rates (2026–2027)</h1>
+      <p class="lead">
+        Clean, machine-readable JSON dataset and pure TypeScript reference covering New Zealand personal income tax brackets,
+        ACC earners' levy, KiwiSaver default rates, ESCT bands, Student Loan thresholds, IETC, and minimum wage for
+        <strong>1 April 2026 – 31 March 2027</strong> (with 2025–2026 comparison).
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="data/rates-2026-2027.json">Download JSON Dataset</a>
+        <a class="btn" href="https://payecalc.co.nz/">Open Full Interactive Calculator (PayeCalc NZ)</a>
+        <a class="btn" href="https://payecalc.co.nz/methodology/">Read Full Methodology</a>
+        <a class="btn" href="https://github.com/falopass/nz-paye-2026-2027-rates">GitHub Repository</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>2026–2027 vs 2025–2026 Headline Changes</h2>
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>2025–2026</th><th>2026–2027</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ACC Earners' Levy rate</td><td>1.67%</td><td><strong>1.75%</strong></td><td>Inland Revenue / ACC</td></tr>
+          <tr><td>ACC liable earnings cap</td><td>$152,790 (max $2,551.59)</td><td><strong>$156,641 (max $2,741.22)</strong></td><td>Inland Revenue / ACC</td></tr>
+          <tr><td>KiwiSaver default employee &amp; min employer rate</td><td>3.0%</td><td><strong>3.5%</strong></td><td>Inland Revenue</td></tr>
+          <tr><td>Adult minimum wage (hourly)</td><td>$23.50/hr</td><td><strong>$23.95/hr</strong></td><td>Employment New Zealand</td></tr>
+          <tr><td>Starting-out / training minimum wage</td><td>$18.80/hr</td><td><strong>$19.16/hr</strong></td><td>Employment New Zealand</td></tr>
+          <tr><td>Student Loan repayment threshold (12%)</td><td>$24,128/yr ($464/wk)</td><td>$24,128/yr ($464/wk)</td><td>Inland Revenue</td></tr>
+          <tr><td>IETC credit ($24k–$66k, phases out to $70k)</td><td>Up to $520/yr</td><td>Up to $520/yr</td><td>Inland Revenue</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Progressive Personal Income Tax Brackets (2026–2027)</h2>
+      <table>
+        <thead>
+          <tr><th>Taxable Annual Income (NZD)</th><th>Marginal Tax Rate</th><th>Secondary Tax Code</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$0 – $15,600</td><td>10.5%</td><td><code>SB</code></td></tr>
+          <tr><td>$15,601 – $53,500</td><td>17.5%</td><td><code>S</code></td></tr>
+          <tr><td>$53,501 – $78,100</td><td>30.0%</td><td><code>SH</code></td></tr>
+          <tr><td>$78,101 – $180,000</td><td>33.0%</td><td><code>ST</code></td></tr>
+          <tr><td>$180,001 and over</td><td>39.0%</td><td><code>SA</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Quick Dataset Sandbox (Client-Side Check)</h2>
+      <div class="calc-grid">
+        <div>
+          <label for="gross">Annual Gross Salary (NZD)</label>
+          <input id="gross" type="number" min="0" step="1000" value="80000" />
+        </div>
+        <div>
+          <label for="year">Tax Year</label>
+          <select id="year">
+            <option value="2026-27" selected>2026–2027</option>
+            <option value="2025-26">2025–2026</option>
+          </select>
+        </div>
+        <div>
+          <label for="ks">KiwiSaver (%)</label>
+          <select id="ks">
+            <option value="0">0%</option>
+            <option value="3">3%</option>
+            <option value="3.5" selected>3.5% (2026–27 default)</option>
+            <option value="4">4%</option>
+            <option value="6">6%</option>
+            <option value="8">8%</option>
+            <option value="10">10%</option>
+          </select>
+        </div>
+        <div>
+          <label for="sl">Student Loan</label>
+          <select id="sl">
+            <option value="no" selected>No</option>
+            <option value="yes">Yes (12% over $24,128)</option>
+          </select>
+        </div>
+      </div>
+      <div class="out-grid" id="out"></div>
+      <p style="font-size:13px;color:var(--muted);margin:12px 0 0;">
+        Need hourly-to-annual conversion, IETC, secondary jobs, contractor GST, holiday pay, or redundancy estimates?
+        Use the complete calculator at <a href="https://payecalc.co.nz/">payecalc.co.nz</a> or inspect the full rounding notes on
+        <a href="https://payecalc.co.nz/methodology/">payecalc.co.nz/methodology/</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>ESCT Bands (Employer Superannuation Contribution Tax)</h2>
+      <table>
+        <thead>
+          <tr><th>ESCT Threshold Band (Gross + Employer KiwiSaver)</th><th>ESCT Rate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$0 – $18,720</td><td>10.5%</td></tr>
+          <tr><td>$18,721 – $64,200</td><td>17.5%</td></tr>
+          <tr><td>$64,201 – $93,720</td><td>30.0%</td></tr>
+          <tr><td>$93,721 – $216,000</td><td>33.0%</td></tr>
+          <tr><td>$216,001 and over</td><td>39.0%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Published under the MIT License for educational and developer reference. Primary government references:
+      <a href="https://www.ird.govt.nz/">Inland Revenue (ird.govt.nz)</a> and
+      <a href="https://www.employment.govt.nz/">Employment New Zealand (employment.govt.nz)</a>.
+      Maintained alongside <a href="https://payecalc.co.nz/">PayeCalc NZ</a>.
+    </footer>
+  </main>
+  <script>
+    const brackets = [
+      [0, 15600, 0.105], [15600, 53500, 0.175], [53500, 78100, 0.30], [78100, 180000, 0.33], [180000, Infinity, 0.39]
+    ];
+    const years = { '2026-27': { acc: 0.0175, cap: 156641 }, '2025-26': { acc: 0.0167, cap: 152790 } };
+    const fmt = (n) => '$' + n.toLocaleString('en-NZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function render() {
+      const g = Math.max(0, Number(document.getElementById('gross').value) || 0);
+      const y = years[document.getElementById('year').value];
+      const ksPct = Number(document.getElementById('ks').value) || 0;
+      const slOn = document.getElementById('sl').value === 'yes';
+      let tax = 0;
+      for (const [lo, hi, r] of brackets) tax += Math.max(0, Math.min(g, hi) - lo) * r;
+      const acc = Math.min(g, y.cap) * y.acc;
+      const ks = g * (ksPct / 100);
+      const sl = slOn ? Math.max(0, g - 24128) * 0.12 : 0;
+      const net = g - tax - acc - ks - sl;
+      document.getElementById('out').innerHTML = [
+        ['Annual Net Pay', fmt(net)],
+        ['Fortnightly Net', fmt(net / 26)],
+        ['Income Tax', fmt(tax)],
+        ['ACC Levy', fmt(acc)],
+        ['KiwiSaver', fmt(ks)],
+        ['Student Loan', fmt(sl)]
+      ].map(([l, v]) => '<div class="stat"><strong>' + v + '</strong><span>' + l + '</span></div>').join('');
+    }
+    ['gross','year','ks','sl'].forEach((id) => document.getElementById(id).addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>
